@@ -40,12 +40,14 @@ displayName="${mod_name}" #mandatory
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+年岁变迁（Past Year）：以四季候历驱动的农耕生存模组。
+包含季节与候历、温度与作物季候判定、耕地 N/P/K 肥力、五维营养与食物新鲜度、
+7 种作物与野生植株、料理配方与磨盘。
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
-#[[mixins]]
-#config="${mod_id}.mixins.json"
+[[mixins]]
+config="pastyear.mixins.json"
 
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg

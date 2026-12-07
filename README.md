@@ -1,25 +1,53 @@
+# 年岁变迁（Past Year）
 
-Installation information
-=======
+一款 NeoForge 26.3 的四季农耕生存模组：以“候历”为时间尺度，把季节、土壤肥力、营养均衡与食物腐烂串成一条完整的生存循环。
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## 环境
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+- Minecraft 26.3 / NeoForge 26.3.0.113
+- Java 25（工程已通过 `org.gradle.java.home` 固定 Gradle 运行 JDK）
+- 构建：`gradlew build`，产物在 `build/libs/pastyear-1.0.0.jar`
+- 运行：`gradlew runClient` / `gradlew runServer`
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## 主要内容
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+### 季节与候历
+- 一年 36 游戏日：4 季 × 3 候 × 3 日（可在配置中调整）
+- 温度 = 群系基础温度 + 季节偏移（春 0 / 夏 +3 / 秋 −1 / 冬 −4），低于 −2 霜冻、高于 7 干旱
+- `M` 键打开时节日历，右上角 HUD 实时显示季节、候与温度
+- 作物按季候与温度生长：原版小麦、土豆、胡萝卜、甜菜根已适配；不适宜季节停止生长
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+### 耕地肥力
+- 每块耕地记录 N/P/K（0~100，默认 50）
+- 成熟收割扣减：禾谷 −12/−4/−4、块根 −6/−6/−6、豆科 +8/−5/−5
+- 堆肥：+15/+10/+10；草木灰：0/+18/+12（右键耕地）
+- 锄头右键耕地查看当前 N/P/K；任一项 <15 时生长速度 ×0.3、种子掉率减半
+
+### 五维营养与新鲜度
+- 五项营养：水果 / 蔬菜 / 谷物 / 蛋白 / 乳制，0~100，每个游戏日衰减
+- 均衡（全 ≥60）：最大生命 +4、自然恢复约 +25%
+- 轻度失衡（任一项 <30）：饥饿消耗约 +20%
+- 严重营养不良（任一项 <10）：最大生命锁 10、攻击速度与挖掘效率 −15%
+- 食物带 `pastyear:rot` 新鲜度：≥75 全额、25~74 半额、<25 无营养并反胃 + 掉血；悬停时在原版提示框显示新鲜度
+- 腐败按日出/日落结算：夏季每游戏日结算两次，春秋每游戏日一次（日出），冬季不腐败
+- 新鲜度归零：食物统一转化为「腐烂的食物」（堆叠 64，暂用腐肉贴图），仅可右键耕地作堆肥（+12/+8/+8）
+- 合并配方：两个同类食物在工作台合成，取两者腐败值中位数并堆叠（JEI / 配方书可见，标签 `pastyear:rot_mergeable`）
+
+### 作物
+`大麦、黄豆、芜菁、卷心菜、黍米、番茄、鹰嘴豆、青稞`，均含种子、产物、作物方块与野生植株；青稞仅在严寒气候自然生成。
+野生植株按族群（密集点式）生成：3×3 区块为一个族群区域，同区域同群系只生成同种作物，族群跨区块连续蔓延；每个族群 3~5 株集中在半径 2 格内，小概率两个不同族群重叠。破坏只掉种子（30%）。
+
+### 料理
+- 6 道料理均为原版无序合成配方，可在工作台制作，JEI 与配方书可直接查看
+- 配方使用 `#pastyear:grain` 标签，小麦、大麦、黍米可互相替换
+- 磨盘（4 圆石 + 铁锭）：手持大麦右键磨成大麦粉
+- 菜品：杂蔬麦粥、黄豆炖肉、卷心菜鲜果沙拉、黍米肉饭、番茄炖鱼、发酵乳粥
+
+## 配置
+
+`run/config/pastyear-local.toml`，包含四个功能开关、历法参数、营养阈值、每次日出/日落的腐败衰减量等。
+
+## 说明
+
+- 作物与野生植株贴图目前使用原版小麦占位，后续替换 `assets/pastyear/textures/` 即可
+- 26.3 世界生成 JSON 格式与旧版本差异较大，野生植株改用区块加载事件实现

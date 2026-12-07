@@ -27,6 +27,82 @@ sourceSets.main.resources {
 }
 
 repositories {
+    // 官方 maven.neoforged.net 在部分网络下不可达（连接超时），
+    // 这里清空 ModDevGradle 自动加入的仓库，改用可访问的镜像，
+    // 并保留与 ModDevGradle RepositoriesPlugin 相同的仓库过滤规则。
+    clear()
+
+    // 与 net.neoforged.moddevgradle.internal.generated.MojangRepositoryFilter 一致的 Mojang 依赖清单
+    def mojangModules = [
+        'argo:argo', 'at.yawk.lz4:lz4-java', 'ca.weblite:java-objc-bridge',
+        'com.azure:azure-json', 'com.fasterxml.jackson.core:jackson-annotations',
+        'com.fasterxml.jackson.core:jackson-core', 'com.fasterxml.jackson.core:jackson-databind',
+        'com.github.oshi:oshi-core', 'com.github.stephenc.jcip:jcip-annotations',
+        'com.google.code.gson:gson', 'com.google.guava:failureaccess', 'com.google.guava:guava',
+        'com.ibm.icu:icu4j', 'com.ibm.icu:icu4j-core-mojang', 'com.microsoft.azure:msal4j',
+        'com.mojang:authlib', 'com.mojang:blocklist', 'com.mojang:brigadier',
+        'com.mojang:datafixerupper', 'com.mojang:javabridge', 'com.mojang:jtracy',
+        'com.mojang:logging', 'com.mojang:netty', 'com.mojang:patchy', 'com.mojang:realms',
+        'com.mojang:text2speech', 'com.nimbusds:content-type', 'com.nimbusds:lang-tag',
+        'com.nimbusds:nimbus-jose-jwt', 'com.nimbusds:oauth2-oidc-sdk',
+        'com.paulscode:codecjorbis', 'com.paulscode:codecwav', 'com.paulscode:libraryjavasound',
+        'com.paulscode:librarylwjglopenal', 'com.paulscode:soundsystem',
+        'commons-codec:commons-codec', 'commons-io:commons-io', 'commons-logging:commons-logging',
+        'dev.onvoid.webrtc:webrtc-java', 'io.netty:netty-all', 'io.netty:netty-buffer',
+        'io.netty:netty-codec', 'io.netty:netty-codec-base', 'io.netty:netty-codec-compression',
+        'io.netty:netty-codec-http', 'io.netty:netty-common', 'io.netty:netty-handler',
+        'io.netty:netty-resolver', 'io.netty:netty-transport', 'io.netty:netty-transport-classes-epoll',
+        'io.netty:netty-transport-classes-kqueue', 'io.netty:netty-transport-native-epoll',
+        'io.netty:netty-transport-native-kqueue', 'io.netty:netty-transport-native-unix-common',
+        'it.unimi.dsi:fastutil', 'java3d:vecmath', 'net.java.dev.jna:jna', 'net.java.dev.jna:jna-platform',
+        'net.java.dev.jna:platform', 'net.java.jinput:jinput', 'net.java.jinput:jinput-platform',
+        'net.java.jutils:jutils', 'net.minecraft:launchwrapper', 'net.minidev:accessors-smart',
+        'net.minidev:json-smart', 'net.sf.jopt-simple:jopt-simple', 'net.sf.trove4j:trove4j',
+        'org.apache.commons:commons-compress', 'org.apache.commons:commons-lang3',
+        'org.apache.httpcomponents:httpclient', 'org.apache.httpcomponents:httpcore',
+        'org.apache.logging.log4j:log4j-api', 'org.apache.logging.log4j:log4j-core',
+        'org.apache.logging.log4j:log4j-slf4j18-impl', 'org.apache.logging.log4j:log4j-slf4j2-impl',
+        'org.bouncycastle:bcprov-jdk15on', 'org.jcraft:jorbis', 'org.joml:joml',
+        'org.jspecify:jspecify', 'org.lwjgl:lwjgl', 'org.lwjgl:lwjgl-freetype',
+        'org.lwjgl:lwjgl-glfw', 'org.lwjgl:lwjgl-jemalloc', 'org.lwjgl:lwjgl-openal',
+        'org.lwjgl:lwjgl-opengl', 'org.lwjgl:lwjgl-sdl', 'org.lwjgl:lwjgl-shaderc',
+        'org.lwjgl:lwjgl-spng', 'org.lwjgl:lwjgl-spvc', 'org.lwjgl:lwjgl-stb',
+        'org.lwjgl:lwjgl-tinyfd', 'org.lwjgl:lwjgl-vma', 'org.lwjgl:lwjgl-vulkan',
+        'org.lwjgl.lwjgl:lwjgl', 'org.lwjgl.lwjgl:lwjgl-platform', 'org.lwjgl.lwjgl:lwjgl_util',
+        'org.lz4:lz4-java', 'org.ow2.asm:asm', 'org.ow2.asm:asm-all', 'org.slf4j:slf4j-api',
+        'oshi-project:oshi-core', 'tv.twitch:twitch', 'tv.twitch:twitch-external-platform',
+        'tv.twitch:twitch-platform'
+    ]
+
+    // Mojang 官方 Minecraft 依赖库（仅用于上面列出的模块）
+    maven {
+        name = 'MojangMinecraftLibraries'
+        url = 'https://libraries.minecraft.net/'
+        metadataSources { mavenPom() }
+        content {
+            mojangModules.each { m ->
+                def parts = m.split(':')
+                includeModule(parts[0], parts[1])
+            }
+        }
+    }
+
+    // minecraft-dependencies 的元数据仓库（官方为 maven.neoforged.net/mojang-meta 的镜像）
+    maven {
+        name = 'NeoForgedMojangMeta'
+        url = 'https://neoforged.forgecdn.net/mojang-meta'
+        metadataSources { gradleMetadata() }
+        content { includeModule('net.neoforged', 'minecraft-dependencies') }
+    }
+
+    // NeoForged releases 镜像
+    maven {
+        name = 'NeoForgedCDN'
+        url = 'https://neoforged.forgecdn.net/releases'
+    }
+
+    mavenCentral()
+
     // Add here additional repositories if required by some of the dependencies below.
 }
 
