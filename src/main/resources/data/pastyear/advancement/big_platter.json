@@ -1,0 +1,17 @@
+{
+  "parent": "pastyear:root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": ["pastyear:big_platter", "pastyear:big_platter_from_milk_bottle"]
+      }
+    }
+  },
+  "display": {
+    "icon": { "id": "pastyear:big_platter" },
+    "title": { "translate": "advancements.pastyear.big_platter.title" },
+    "description": { "translate": "advancements.pastyear.big_platter.description" }
+  },
+  "requirements": [["crafted"]]
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "pastyear:root",
+  "criteria": {
+    "barley": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:barley" }] } },
+    "soy": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:soy" }] } },
+    "turnip": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:turnip" }] } },
+    "cabbage": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:cabbage" }] } },
+    "broomcorn": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:broomcorn" }] } },
+    "tomato": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:tomato" }] } },
+    "chickpea": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:chickpea" }] } },
+    "highland_barley": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:highland_barley" }] } }
+  },
+  "display": {
+    "icon": { "id": "pastyear:barley" },
+    "title": { "translate": "advancements.pastyear.harvest_crop.title" },
+    "description": { "translate": "advancements.pastyear.harvest_crop.description" }
+  },
+  "requirements": [["barley", "soy", "turnip", "cabbage", "broomcorn", "tomato", "chickpea", "highland_barley"]]
+}

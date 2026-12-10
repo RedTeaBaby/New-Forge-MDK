@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["pastyear:soy","minecraft:cooked_porkchop","minecraft:water_bucket"],
+  "result": {
+    "id": "pastyear:stew_soy_pork"
+  }
+}

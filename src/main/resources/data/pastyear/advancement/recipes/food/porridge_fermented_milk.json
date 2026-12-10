@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": "pastyear:barley_flour" } ]
+      }
+    }
+  },
+  "requirements": [ [ "has_item" ] ],
+  "rewards": { "recipes": [ "pastyear:porridge_fermented_milk" ] }
+}

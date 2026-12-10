@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:stick", "minecraft:ice", "#c:foods/fruit"],
+  "result": {
+    "id": "pastyear:popsicle"
+  }
+}

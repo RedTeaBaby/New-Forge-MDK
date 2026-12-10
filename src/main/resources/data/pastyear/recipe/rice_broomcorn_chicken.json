@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["pastyear:broomcorn","minecraft:cooked_chicken","minecraft:carrot"],
+  "result": {
+    "id": "pastyear:rice_broomcorn_chicken"
+  }
+}

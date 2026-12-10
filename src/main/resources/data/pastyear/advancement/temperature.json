@@ -1,0 +1,17 @@
+{
+  "parent": "pastyear:root",
+  "criteria": {
+    "cold_1": { "trigger": "minecraft:effects_changed", "conditions": { "effects": { "pastyear:cold_1": {} } } },
+    "cold_2": { "trigger": "minecraft:effects_changed", "conditions": { "effects": { "pastyear:cold_2": {} } } },
+    "cold_3": { "trigger": "minecraft:effects_changed", "conditions": { "effects": { "pastyear:cold_3": {} } } },
+    "heat_1": { "trigger": "minecraft:effects_changed", "conditions": { "effects": { "pastyear:heat_1": {} } } },
+    "heat_2": { "trigger": "minecraft:effects_changed", "conditions": { "effects": { "pastyear:heat_2": {} } } },
+    "heat_3": { "trigger": "minecraft:effects_changed", "conditions": { "effects": { "pastyear:heat_3": {} } } }
+  },
+  "display": {
+    "icon": { "id": "minecraft:magma_cream" },
+    "title": { "translate": "advancements.pastyear.temperature.title" },
+    "description": { "translate": "advancements.pastyear.temperature.description" }
+  },
+  "requirements": [["cold_1", "cold_2", "cold_3", "heat_1", "heat_2", "heat_3"]]
+}

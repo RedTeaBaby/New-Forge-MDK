@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["#pastyear:grain","minecraft:carrot","pastyear:turnip","minecraft:water_bucket"],
+  "result": {
+    "id": "pastyear:porridge_barley"
+  }
+}

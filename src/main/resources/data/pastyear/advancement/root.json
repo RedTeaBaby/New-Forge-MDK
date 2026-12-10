@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "open_calendar": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "background": "minecraft:gui/advancements/backgrounds/husbandry",
+    "icon": { "id": "minecraft:clock" },
+    "title": { "translate": "advancements.pastyear.root.title" },
+    "description": { "translate": "advancements.pastyear.root.description" },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [["open_calendar"]]
+}

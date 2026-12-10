@@ -29,14 +29,14 @@ displayName="${mod_name}" #mandatory
 # A URL for the "homepage" for this mod, displayed in the mod UI
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
-# A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="examplemod.png" #optional
+# 图标文件（正方形，用于模组列表和 HUD）
+iconFile="textures/item/logo.png"
 
 # A text field displayed in the mod UI
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+authors="RedTeaBaby(年岁变迁), OpenAI"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''

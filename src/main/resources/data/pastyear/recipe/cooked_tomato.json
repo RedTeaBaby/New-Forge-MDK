@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "pastyear:tomato",
+  "result": {
+    "id": "pastyear:cooked_tomato"
+  }
+}

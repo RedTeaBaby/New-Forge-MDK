@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": "pastyear:tomato" } ]
+      }
+    }
+  },
+  "requirements": [ [ "has_item" ] ],
+  "rewards": { "recipes": [ "pastyear:stew_tomato_cod" ] }
+}

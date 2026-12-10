@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["pastyear:cabbage","minecraft:apple","minecraft:sweet_berries","minecraft:bowl"],
+  "result": {
+    "id": "pastyear:salad_cabbage_fruit"
+  }
+}

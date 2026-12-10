@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "pastyear:barley_seeds",
+    "pastyear:soy_seeds",
+    "pastyear:turnip_seeds",
+    "pastyear:cabbage_seeds",
+    "pastyear:broomcorn_seeds",
+    "pastyear:tomato_seeds",
+    "pastyear:chickpea_seeds",
+    "pastyear:highland_barley_seeds"
+  ]
+}

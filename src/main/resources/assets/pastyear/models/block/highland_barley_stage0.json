@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "pastyear:block/highland_barley_stage0"
+  }
+}

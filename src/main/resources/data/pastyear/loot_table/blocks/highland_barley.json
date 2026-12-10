@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "pastyear:highland_barley",
+                "state": { "age": "7" }
+              },
+              "name": "pastyear:highland_barley"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "pastyear:highland_barley_seeds"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "pastyear:blocks/highland_barley"
+}

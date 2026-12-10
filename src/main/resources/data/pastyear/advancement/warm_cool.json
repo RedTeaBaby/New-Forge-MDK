@@ -1,0 +1,17 @@
+{
+  "parent": "pastyear:big_platter",
+  "criteria": {
+    "ate_temp_food": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": { "items": ["pastyear:popsicle", "pastyear:hot_cocoa"] }
+      }
+    }
+  },
+  "display": {
+    "icon": { "id": "pastyear:popsicle" },
+    "title": { "translate": "advancements.pastyear.warm_cool.title" },
+    "description": { "translate": "advancements.pastyear.warm_cool.description" }
+  },
+  "requirements": [["ate_temp_food"]]
+}

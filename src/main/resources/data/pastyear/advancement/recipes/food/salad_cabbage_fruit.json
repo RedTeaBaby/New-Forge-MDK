@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [ { "items": "pastyear:cabbage" } ]
+      }
+    }
+  },
+  "requirements": [ [ "has_item" ] ],
+  "rewards": { "recipes": [ "pastyear:salad_cabbage_fruit" ] }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "pastyear:root",
+  "criteria": {
+    "tomato_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:tomato_seeds" }] } },
+    "barley_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:barley_seeds" }] } },
+    "soy_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:soy_seeds" }] } },
+    "turnip_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:turnip_seeds" }] } },
+    "cabbage_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:cabbage_seeds" }] } },
+    "broomcorn_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:broomcorn_seeds" }] } },
+    "chickpea_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:chickpea_seeds" }] } },
+    "highland_seeds": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "pastyear:highland_barley_seeds" }] } }
+  },
+  "display": {
+    "icon": { "id": "pastyear:tomato_seeds" },
+    "title": { "translate": "advancements.pastyear.eight_seeds.title" },
+    "description": { "translate": "advancements.pastyear.eight_seeds.description" }
+  },
+  "requirements": [
+    ["tomato_seeds"], ["barley_seeds"], ["soy_seeds"], ["turnip_seeds"],
+    ["cabbage_seeds"], ["broomcorn_seeds"], ["chickpea_seeds"], ["highland_seeds"]
+  ]
+}

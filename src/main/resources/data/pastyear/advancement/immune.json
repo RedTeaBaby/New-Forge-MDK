@@ -1,0 +1,15 @@
+{
+  "parent": "pastyear:temperature",
+  "criteria": {
+    "immune": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": { "effects": { "pastyear:immune": {} } }
+    }
+  },
+  "display": {
+    "icon": { "id": "minecraft:golden_apple" },
+    "title": { "translate": "advancements.pastyear.immune.title" },
+    "description": { "translate": "advancements.pastyear.immune.description" }
+  },
+  "requirements": [["immune"]]
+}

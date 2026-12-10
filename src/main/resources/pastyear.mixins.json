@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.example.pastyear.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ComposterBlockMixin",
+    "ComposterOutputContainerMixin",
+    "ComposterWrapperMixin",
+    "LevelPrecipitationMixin",
+    "BiomeShouldSnowMixin",
+    "ServerLevelPrecipitationMixin"
+  ],
+  "client": [
+    "ClientLevelPrecipitationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

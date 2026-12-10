@@ -1,0 +1,14 @@
+{
+  "parent": "pastyear:root",
+  "criteria": {
+    "fertilized": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": { "id": "pastyear:compost" },
+    "title": { "translate": "advancements.pastyear.fertilize.title" },
+    "description": { "translate": "advancements.pastyear.fertilize.description" }
+  },
+  "requirements": [["fertilized"]]
+}
